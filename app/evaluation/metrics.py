@@ -1,23 +1,19 @@
-def calculate_recall_k(relevant_retrieved, total_relevant):
-
-    if total_relevant == 0:
-        return 0
+def calculate_recall(relevant_retrieved, total_relevant):
 
     return relevant_retrieved / total_relevant
 
 
-
-def calculate_precision_k(relevant_retrieved, total_retrieved):
-
-    if total_retrieved == 0:
-        return 0
+def calculate_precision(relevant_retrieved, total_retrieved):
 
     return relevant_retrieved / total_retrieved
 
 
-# Example Usage
-recall = calculate_recall_k(9, 10)
-precision = calculate_precision_k(9, 12)
+# Sample Evaluation
 
-print("Recall@K:", round(recall, 2))
-print("Precision@K:", round(precision, 2))
+recall = calculate_recall(9, 10)
+
+precision = calculate_precision(3, 4)
+
+print(f"Recall@K: {recall}")
+
+print(f"Precision@K: {precision}")

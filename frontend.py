@@ -45,7 +45,7 @@ if user_input:
                 json={
                     "message": user_input
                 },
-                timeout=60
+                timeout=120
             )
 
             # Convert JSON safely

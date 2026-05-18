@@ -52,9 +52,6 @@ def handle_reservation(user_id, message):
         del reservation_sessions[user_id]
 
         return (
-            "✅ Reservation completed successfully.\n\n"
-            f"Name: {final_data['name']}\n"
-            f"Vehicle Number: {final_data['vehicle_number']}\n"
-            f"Date: {final_data['reservation_date']}\n"
-            f"Time: {final_data['reservation_time']}"
+            "✅ Reservation request submitted successfully.\n\n"
+            "Waiting for administrator approval."
         )

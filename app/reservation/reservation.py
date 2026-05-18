@@ -12,14 +12,21 @@ def save_reservation(data):
     cursor.execute(
         """
         INSERT INTO reservations
-        (name, vehicle_number, reservation_date, reservation_time)
-        VALUES (?, ?, ?, ?)
+        (
+            name,
+            vehicle_number,
+            reservation_date,
+            reservation_time,
+            status
+        )
+        VALUES (?, ?, ?, ?, ?)
         """,
         (
             data["name"],
             data["vehicle_number"],
             data["reservation_date"],
-            data["reservation_time"]
+            data["reservation_time"],
+            "PENDING"
         )
     )
 
@@ -42,7 +49,8 @@ def get_latest_reservation():
         name,
         vehicle_number,
         reservation_date,
-        reservation_time
+        reservation_time,
+        status
         FROM reservations
         ORDER BY id DESC
         LIMIT 1

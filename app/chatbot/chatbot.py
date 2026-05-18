@@ -73,11 +73,12 @@ def ask_chatbot(query, user_id="default_user"):
 
                 return {
                     "response":
-                        f"📅 Your latest reservation:\n\n"
+                        f"📅 Your Latest Reservation:\n\n"
                         f"Name: {reservation[0]}\n"
                         f"Vehicle: {reservation[1]}\n"
                         f"Date: {reservation[2]}\n"
-                        f"Time: {reservation[3]}",
+                        f"Time: {reservation[3]}\n"
+                        f"Status: {reservation[4]}",
                     "latency": 0
                 }
 
@@ -87,7 +88,7 @@ def ask_chatbot(query, user_id="default_user"):
                     "response": "No reservation found.",
                     "latency": 0
                 }
-
+    
         # RAG SYSTEM
         start_time = time.time()
 

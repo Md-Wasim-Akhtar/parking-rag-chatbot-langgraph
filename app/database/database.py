@@ -27,7 +27,8 @@ def create_tables():
             name TEXT,
             vehicle_number TEXT,
             reservation_date TEXT,
-            reservation_time TEXT
+            reservation_time TEXT,
+            status TEXT
         )
         """
     )
