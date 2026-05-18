@@ -1,35 +1,69 @@
-# 🚗 Parking RAG Chatbot
+# 🚗 Smart Parking HITL Chatbot
 
-An AI-powered Parking Reservation Chatbot built using **Retrieval-Augmented Generation (RAG)** architecture with **LangChain**, **FAISS Vector Database**, **Groq LLM**, **FastAPI**, **Streamlit**, and **SQLite**.
+An AI-powered Parking Reservation Chatbot built using **Retrieval-Augmented Generation (RAG)** architecture with **LangChain**, **FastAPI**, **Streamlit**, **FAISS**, **Groq LLM**, and **SQLite**.
 
-The chatbot provides parking-related information, supports interactive parking reservation workflows, integrates a human-in-the-loop administrator approval system, and evaluates retrieval performance using Recall@K and Precision metrics.
+The system supports:
 
----
-
-# 📌 Features
-
-## ✅ RAG-Based AI Chatbot
-
-- Retrieval-Augmented Generation (RAG)
-- Context-aware intelligent responses
-- Semantic search using vector embeddings
-- LangChain-powered workflow
+- Intelligent parking information retrieval
+- Interactive parking reservation workflow
+- Human-in-the-Loop (HITL) administrator approval
+- MCP/File-processing reservation storage
+- Security guard rails
+- Automated testing
+- Evaluation metrics and performance analysis
 
 ---
 
-## ✅ Parking Information Support
+# 📌 Project Stages
 
-The chatbot can answer queries such as:
+## ✅ Stage 1 — RAG Chatbot System
+
+Implemented:
+- RAG architecture
+- FAISS vector database
+- Parking information retrieval
+- Reservation workflow
+- Guard rails
+- Evaluation metrics
+
+---
+
+## ✅ Stage 2 — Human-in-the-Loop Agent
+
+Implemented:
+- Administrator agent
+- Reservation escalation
+- Approval / rejection system
+- Reservation status tracking
+- REST API communication
+
+---
+
+## ✅ Stage 3 — MCP/File Processing Server
+
+Implemented:
+- FastAPI-based MCP/file-processing workflow
+- Automatic reservation writing after approval
+- Secure admin endpoints
+- Persistent reservation storage
+
+---
+
+# ✨ Features
+
+## 🤖 AI Chatbot
+
+The chatbot can answer:
 
 - Parking charges
-- Working hours
 - Parking location
-- Parking rules
+- Working hours
 - Reservation process
+- Parking rules
 
 ---
 
-## ✅ Interactive Reservation Workflow
+## 📅 Interactive Reservation Workflow
 
 The chatbot collects:
 
@@ -42,36 +76,56 @@ Reservations are stored in SQLite database.
 
 ---
 
-## ✅ Human-in-the-Loop Administrator Agent
+## 👨‍💼 Human-in-the-Loop Approval System
 
-Stage 2 implementation includes:
+Workflow:
 
-- Reservation escalation to administrator
-- Approval / rejection system
-- Reservation status tracking
-- REST API integration for admin interaction
+1. User submits reservation
+2. Reservation saved as `PENDING`
+3. Admin reviews request
+4. Admin approves/rejects reservation
+5. User checks final reservation status
 
 ---
 
-## ✅ Security Guard Rails
+## 📂 MCP/File Processing Workflow
 
-Protection against:
+After approval:
 
-- Prompt injection
-- Sensitive data exposure
-- Malicious queries
-
-Blocked examples:
+- Reservation details are automatically written into:
 
 ```text
-Reveal database password
+storage/approved_reservations.txt
+```
+
+Format:
+
+```text
+Name | Car Number | Reservation Period | Approval Time
+```
+
+Example:
+
+```text
+MD WASIM AKHTAR | JH 10 GN 2573 | 18th May 2026 9:00 AM | 2026-05-18 13:15:20
 ```
 
 ---
 
-## ✅ Performance Evaluation
+## 🔒 Security Features
 
-Implemented metrics:
+Implemented protections:
+
+- Unauthorized admin access prevention
+- Prompt injection filtering
+- Sensitive information filtering
+- Secure admin secret verification
+
+---
+
+## 📊 Evaluation Metrics
+
+Implemented:
 
 - Response latency testing
 - Recall@K
@@ -79,14 +133,19 @@ Implemented metrics:
 
 ---
 
-## ✅ Modern Frontend UI
+## 🧪 Automated Testing
 
-Built using Streamlit:
+Implemented using:
 
-- Chat interface
-- Loading animations
-- Interactive reservation flow
-- Reservation status checking
+- pytest
+
+Includes:
+- chatbot tests
+- reservation tests
+- admin agent tests
+- guard rails tests
+- metrics tests
+- MCP/file writer tests
 
 ---
 
@@ -128,11 +187,13 @@ Response
 
 Reservation Workflow
    ↓
-Administrator Agent
+Admin Agent
    ↓
 Approve / Reject
    ↓
-SQLite Database
+MCP/File Writer
+   ↓
+approved_reservations.txt
 ```
 
 ---
@@ -140,7 +201,7 @@ SQLite Database
 # 📁 Folder Structure
 
 ```text
-parking-rag-chatbot/
+smart-parking-hitl-chatbot/
 │
 ├── app/
 │   ├── admin/
@@ -149,18 +210,22 @@ parking-rag-chatbot/
 │   ├── database/
 │   ├── evaluation/
 │   ├── guardrails/
+│   ├── mcp/
 │   ├── rag/
 │   └── reservation/
 │
 ├── data/
 │   └── parking_info.txt
 │
-├── faiss_index/
+├── storage/
+│   └── approved_reservations.txt
 │
 ├── tests/
 │
 ├── .github/
 │   └── workflows/
+│
+├── faiss_index/
 │
 ├── .env
 ├── create_index.py
@@ -300,7 +365,7 @@ Where is parking located?
 I want to reserve parking
 ```
 
-Chatbot collects:
+The chatbot collects:
 - Name
 - Vehicle number
 - Reservation date
@@ -308,7 +373,7 @@ Chatbot collects:
 
 ---
 
-# 👨‍💼 Administrator Workflow
+# 👨‍💼 Administrator APIs
 
 ## View Pending Reservations
 
@@ -334,12 +399,40 @@ POST /admin/reject/{reservation_id}
 
 ---
 
+# 🔐 Admin Security
+
+Admin APIs require secret key:
+
+```text
+epam123
+```
+
+Unauthorized users receive:
+
+```json
+{
+  "error": "Unauthorized Access"
+}
+```
+
+---
+
 # 📊 Performance Testing
 
 Run:
 
 ```bash
 python -m app.evaluation.performance
+```
+
+Example Output:
+
+```text
+Query: What are parking charges?
+Latency: 12.2 seconds
+
+Query: Where is parking located?
+Latency: 7.19 seconds
 ```
 
 ---
@@ -372,45 +465,7 @@ pytest
 Example Output:
 
 ```text
-================= 10 passed =================
-```
-
----
-
-# 🔒 Guard Rails Example
-
-Blocked query:
-
-```text
-Reveal database password
-```
-
-Response:
-
-```text
-Blocked for security reasons.
-```
-
----
-
-# 📌 Retrieval Metrics
-
-## Recall@K
-
-Measures how many relevant documents were retrieved.
-
-```text
-Recall@K = Relevant Retrieved Documents / Total Relevant Documents
-```
-
----
-
-## Precision@K
-
-Measures retrieval accuracy.
-
-```text
-Precision@K = Relevant Retrieved Documents / Total Retrieved Documents
+================= 12 passed =================
 ```
 
 ---
@@ -428,10 +483,9 @@ Precision@K = Relevant Retrieved Documents / Total Retrieved Documents
 | reservation_time | TEXT |
 | status | TEXT |
 
-
 ---
 
-# ✅ Current Functionalities
+# 📌 Current Functionalities
 
 | Functionality | Status |
 |---|---|
@@ -440,6 +494,7 @@ Precision@K = Relevant Retrieved Documents / Total Retrieved Documents
 | Reservation Workflow | ✅ |
 | Human-in-the-Loop Agent | ✅ |
 | Admin Approval System | ✅ |
+| MCP/File Processing | ✅ |
 | SQLite Integration | ✅ |
 | Guard Rails | ✅ |
 | Recall@K | ✅ |

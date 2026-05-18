@@ -1,5 +1,7 @@
 import sqlite3
 
+from app.mcp.file_writer import write_reservation_to_file
+
 DATABASE_NAME = "app/database/parking.db"
 
 
@@ -30,6 +32,32 @@ def approve_reservation(reservation_id):
 
     cursor = conn.cursor()
 
+    # Get reservation details first
+    cursor.execute(
+        """
+        SELECT
+        id,
+        name,
+        vehicle_number,
+        reservation_date,
+        reservation_time,
+        status
+        FROM reservations
+        WHERE id=?
+        """,
+        (reservation_id,)
+    )
+
+    reservation = cursor.fetchone()
+
+    # Reservation not found
+    if reservation is None:
+
+        conn.close()
+
+        return False
+
+    # Update reservation status
     cursor.execute(
         """
         UPDATE reservations
@@ -42,6 +70,14 @@ def approve_reservation(reservation_id):
     conn.commit()
 
     conn.close()
+
+    # Write approved reservation to file
+    write_reservation_to_file(
+        reservation[1],  # name
+        reservation[2],  # vehicle number
+        reservation[3],  # reservation date
+        reservation[4]   # reservation time
+    )
 
     return True
 
