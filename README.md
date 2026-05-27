@@ -1,271 +1,379 @@
-# 🚗 Smart Parking HITL Chatbot
+# Parking RAG Chatbot with LangGraph Orchestration
 
-An AI-powered Parking Reservation Chatbot built using **Retrieval-Augmented Generation (RAG)** architecture with **LangChain**, **FastAPI**, **Streamlit**, **FAISS**, **Groq LLM**, and **SQLite**.
+## Project Overview
+
+The Parking RAG Chatbot is an intelligent reservation management system built using LangChain, LangGraph, FastAPI, and FAISS. The project demonstrates complete orchestration of multiple AI and backend components in a unified workflow pipeline.
 
 The system supports:
 
-- Intelligent parking information retrieval
-- Interactive parking reservation workflow
-- Human-in-the-Loop (HITL) administrator approval
-- MCP/File-processing reservation storage
-- Security guard rails
+- RAG-based chatbot interaction
+- Reservation request handling
+- Human-in-the-loop administrator approval
+- MCP-based storage processing
+- LangGraph workflow orchestration
+- API integration
 - Automated testing
-- Evaluation metrics and performance analysis
+- Load testing using Locust
+
+This project was developed as part of the Stage 4 orchestration task.
 
 ---
 
-# 📌 Project Stages
+# Objectives
 
-## ✅ Stage 1 — RAG Chatbot System
+The main objectives of this project are:
 
-Implemented:
-- RAG architecture
-- FAISS vector database
-- Parking information retrieval
-- Reservation workflow
-- Guard rails
-- Evaluation metrics
-
----
-
-## ✅ Stage 2 — Human-in-the-Loop Agent
-
-Implemented:
-- Administrator agent
-- Reservation escalation
-- Approval / rejection system
-- Reservation status tracking
-- REST API communication
+- Implement orchestration using LangGraph
+- Integrate all system components into one pipeline
+- Process reservation requests through approval workflow
+- Store approved reservations
+- Perform testing and load evaluation
+- Provide production-style project structure and documentation
 
 ---
 
-## ✅ Stage 3 — MCP/File Processing Server
+# Technologies Used
 
-Implemented:
-- FastAPI-based MCP/file-processing workflow
-- Automatic reservation writing after approval
-- Secure admin endpoints
-- Persistent reservation storage
-
----
-
-# ✨ Features
-
-## 🤖 AI Chatbot
-
-The chatbot can answer:
-
-- Parking charges
-- Parking location
-- Working hours
-- Reservation process
-- Parking rules
-
----
-
-## 📅 Interactive Reservation Workflow
-
-The chatbot collects:
-
-- User name
-- Vehicle number
-- Reservation date
-- Reservation time
-
-Reservations are stored in SQLite database.
-
----
-
-## 👨‍💼 Human-in-the-Loop Approval System
-
-Workflow:
-
-1. User submits reservation
-2. Reservation saved as `PENDING`
-3. Admin reviews request
-4. Admin approves/rejects reservation
-5. User checks final reservation status
-
----
-
-## 📂 MCP/File Processing Workflow
-
-After approval:
-
-- Reservation details are automatically written into:
-
-```text
-storage/approved_reservations.txt
-```
-
-Format:
-
-```text
-Name | Car Number | Reservation Period | Approval Time
-```
-
-Example:
-
-```text
-MD WASIM AKHTAR | JH 10 GN 2573 | 18th May 2026 9:00 AM | 2026-05-18 13:15:20
-```
-
----
-
-## 🔒 Security Features
-
-Implemented protections:
-
-- Unauthorized admin access prevention
-- Prompt injection filtering
-- Sensitive information filtering
-- Secure admin secret verification
-
----
-
-## 📊 Evaluation Metrics
-
-Implemented:
-
-- Response latency testing
-- Recall@K
-- Precision@K
-
----
-
-## 🧪 Automated Testing
-
-Implemented using:
-
-- pytest
-
-Includes:
-- chatbot tests
-- reservation tests
-- admin agent tests
-- guard rails tests
-- metrics tests
-- MCP/file writer tests
-
----
-
-# 🛠️ Tech Stack
-
-| Component | Technology |
+| Technology | Purpose |
 |---|---|
-| Programming Language | Python |
-| Backend Framework | FastAPI |
-| Frontend | Streamlit |
-| LLM | Groq |
-| Embedding Model | HuggingFace |
-| Vector Database | FAISS |
-| RAG Framework | LangChain |
-| Database | SQLite |
-| Testing Framework | pytest |
-| Workflow Support | LangGraph (Architecture Ready) |
+| Python | Core programming language |
+| FastAPI | Backend API framework |
+| LangChain | RAG implementation |
+| LangGraph | Workflow orchestration |
+| FAISS | Vector database |
+| Streamlit | Frontend UI |
+| Pytest | Automated testing |
+| Locust | Load testing |
+| Uvicorn | ASGI server |
+| dotenv | Environment variable management |
 
 ---
 
-# 🏗️ System Architecture
+# System Architecture
+
+## Workflow Architecture
 
 ```text
-User
-   ↓
-Streamlit Frontend
-   ↓
-FastAPI Backend
-   ↓
-Guard Rails
-   ↓
-Chatbot Agent (RAG)
-   ↓
-FAISS Vector Database
-   ↓
-Groq LLM
-   ↓
-Response
-
-Reservation Workflow
-   ↓
-Admin Agent
-   ↓
-Approve / Reject
-   ↓
-MCP/File Writer
-   ↓
-approved_reservations.txt
+                 ┌──────────────────┐
+                 │ User Query       │
+                 └────────┬─────────┘
+                          │
+                          ▼
+                ┌──────────────────┐
+                │ Chatbot Node     │
+                │ (RAG Agent)      │
+                └────────┬─────────┘
+                         │
+          Reservation Request Detected
+                         │
+                         ▼
+               ┌───────────────────┐
+               │ Admin Approval    │
+               │ Human-in-the-loop │
+               └────────┬──────────┘
+                        │
+                Approved/Rejected
+                        │
+                        ▼
+               ┌───────────────────┐
+               │ MCP Storage Node  │
+               │ Data Processing   │
+               └────────┬──────────┘
+                        │
+                        ▼
+               ┌───────────────────┐
+               │ Reservation Saved │
+               └───────────────────┘
 ```
 
 ---
 
-# 📁 Folder Structure
+# Project Structure
 
 ```text
-smart-parking-hitl-chatbot/
+parking-rag-chatbot/
 │
 ├── app/
-│   ├── admin/
 │   ├── api/
+│   │   └── routes.py
+│   │
 │   ├── chatbot/
+│   │   └── chatbot.py
+│   │
 │   ├── database/
+│   │
 │   ├── evaluation/
+│   │   └── metrics.py
+│   │
 │   ├── guardrails/
+│   │   └── validation.py
+│   │
+│   ├── langgraph/
+│   │   ├── workflow.py
+│   │   └── state.py
+│   │
 │   ├── mcp/
+│   │   ├── file_writer.py
+│   │   └── notification.py
+│   │
 │   ├── rag/
-│   └── reservation/
-│
-├── data/
-│   └── parking_info.txt
-│
-├── storage/
-│   └── approved_reservations.txt
+│   │   ├── rag_pipeline.py
+│   │   └── embeddings.py
+│   │
+│   ├── reservation/
+│   │   ├── reservation_handler.py
+│   │   └── admin_agent.py
+│   │
+│   └── storage/
+│       └── approved_reservations.txt
 │
 ├── tests/
+│   ├── test_chatbot.py
+│   ├── test_langgraph.py
+│   ├── test_admin_agent.py
+│   ├── test_file_writer.py
+│   ├── test_guardrails.py
+│   ├── test_metrics.py
+│   └── test_reservation.py
 │
-├── .github/
-│   └── workflows/
-│
+├── data/
 ├── faiss_index/
+├── ScreenShot/
 │
-├── .env
+├── locustfile.py
 ├── create_index.py
-├── Dockerfile
 ├── frontend.py
 ├── main.py
 ├── pytest.ini
+├── requirements.txt
+├── Dockerfile
 ├── README.md
-└── requirements.txt
+└── .env
 ```
 
 ---
 
-# ⚙️ Installation
+# Workflow Logic
 
-## 1️⃣ Clone Repository
+## 1. Chatbot Node
+
+The chatbot node performs:
+- User interaction
+- Question answering using RAG
+- Reservation intent detection
+
+Example:
+```text
+User: "What are parking charges?"
+→ RAG response generated
+
+User: "I want to reserve parking"
+→ Reservation workflow triggered
+```
+
+---
+
+## 2. Administrator Approval Node
+
+The admin node simulates a human-in-the-loop approval system.
+
+Responsibilities:
+- Receive reservation request
+- Approve or reject reservation
+- Return decision to workflow
+
+Example:
+```text
+Admin Decision: APPROVED
+```
+
+---
+
+## 3. MCP Storage Node
+
+The MCP node:
+- Processes approved reservations
+- Stores records into storage file
+- Maintains reservation history
+
+Stored format:
+```text
+Name | Vehicle | Date | Time | Timestamp
+```
+
+---
+
+# LangGraph Orchestration
+
+The entire pipeline is orchestrated using LangGraph.
+
+## Graph Flow
+
+```python
+START
+  ↓
+Chatbot Node
+  ↓
+Admin Node
+  ↓
+Storage Node
+  ↓
+END
+```
+
+## Benefits of LangGraph
+- Stateful workflow execution
+- Multi-agent coordination
+- Easy node integration
+- Modular architecture
+- Scalable orchestration
+
+---
+
+# RAG Implementation
+
+The chatbot uses Retrieval-Augmented Generation.
+
+## Components
+- Document Loader
+- Text Splitter
+- Embedding Model
+- FAISS Vector Store
+- Retriever
+- QA Chain
+
+## Knowledge Base
+Parking-related information stored in:
+```text
+/data
+```
+
+## FAISS Index
+Generated using:
+```bash
+python create_index.py
+```
+
+---
+
+# FastAPI APIs
+
+## Swagger UI
+
+Open:
+```text
+http://127.0.0.1:8000/docs
+```
+
+---
+
+# API Endpoints
+
+## Chat Endpoint
+
+### POST `/chat`
+
+Example Request:
+```json
+{
+  "message": "What are parking charges?"
+}
+```
+
+Example Response:
+```json
+{
+  "response": "Parking charges are Rs.50/hour."
+}
+```
+
+---
+
+## Reservation Request
+
+Example:
+```json
+{
+  "message": "I want to reserve parking"
+}
+```
+
+Workflow Response:
+```json
+{
+  "response": "Reservation workflow completed successfully",
+  "workflow_result": {
+    "admin_decision": "APPROVED",
+    "file_status": "STORED"
+  }
+}
+```
+
+---
+
+## Admin Pending Reservations
+
+### GET `/admin/pending`
+
+Returns all pending reservations.
+
+---
+
+## Approve Reservation
+
+### POST `/admin/approve/{reservation_id}`
+
+Approves reservation request.
+
+---
+
+## Reject Reservation
+
+### POST `/admin/reject/{reservation_id}`
+
+Rejects reservation request.
+
+---
+
+# Installation Guide
+
+## Step 1: Clone Repository
 
 ```bash
-git clone <your_repository_url>
+git clone <your_repository_link>
 ```
 
 ---
 
-## 2️⃣ Create Virtual Environment
+## Step 2: Navigate to Project
+
+```bash
+cd parking-rag-chatbot
+```
+
+---
+
+## Step 3: Create Virtual Environment
 
 ### Windows
-
 ```bash
 python -m venv venv
 ```
 
 Activate:
-
 ```bash
 venv\Scripts\activate
 ```
 
+### Linux/Mac
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
 ---
 
-## 3️⃣ Install Dependencies
+## Step 4: Install Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -273,51 +381,34 @@ pip install -r requirements.txt
 
 ---
 
-# 🔑 Environment Variables
+## Step 5: Configure Environment Variables
 
-Create `.env` file:
+Create `.env`
 
+Example:
 ```env
-GROQ_API_KEY=your_groq_api_key
-```
-
-Get API key from:
-
-```text
-https://console.groq.com/keys
+OPENAI_API_KEY=your_api_key
 ```
 
 ---
 
-# 🧠 Create Vector Database
-
-Run:
+## Step 6: Create FAISS Index
 
 ```bash
 python create_index.py
 ```
 
-This generates:
-
-```text
-faiss_index/
-```
-
 ---
 
-# 🚀 Run Backend Server
+## Step 7: Run FastAPI Server
 
 ```bash
 uvicorn main:app --reload
 ```
 
-Backend URL:
+---
 
-```text
-http://127.0.0.1:8000
-```
-
-Swagger API Docs:
+## Step 8: Open Swagger UI
 
 ```text
 http://127.0.0.1:8000/docs
@@ -325,136 +416,17 @@ http://127.0.0.1:8000/docs
 
 ---
 
-# 💬 Run Frontend
+# Frontend Execution
 
-Open new terminal:
+Run Streamlit frontend:
 
 ```bash
 streamlit run frontend.py
 ```
 
-Frontend URL:
-
-```text
-http://localhost:8501
-```
-
 ---
 
-# 🤖 Example Queries
-
-## Parking Information
-
-```text
-What are parking charges?
-```
-
-```text
-What are working hours?
-```
-
-```text
-Where is parking located?
-```
-
----
-
-# 📅 Reservation Example
-
-```text
-I want to reserve parking
-```
-
-The chatbot collects:
-- Name
-- Vehicle number
-- Reservation date
-- Reservation time
-
----
-
-# 👨‍💼 Administrator APIs
-
-## View Pending Reservations
-
-```http
-GET /admin/pending
-```
-
----
-
-## Approve Reservation
-
-```http
-POST /admin/approve/{reservation_id}
-```
-
----
-
-## Reject Reservation
-
-```http
-POST /admin/reject/{reservation_id}
-```
-
----
-
-# 🔐 Admin Security
-
-Admin APIs require secret key:
-
-```text
-epam123
-```
-
-Unauthorized users receive:
-
-```json
-{
-  "error": "Unauthorized Access"
-}
-```
-
----
-
-# 📊 Performance Testing
-
-Run:
-
-```bash
-python -m app.evaluation.performance
-```
-
-Example Output:
-
-```text
-Query: What are parking charges?
-Latency: 12.2 seconds
-
-Query: Where is parking located?
-Latency: 7.19 seconds
-```
-
----
-
-# 📈 Evaluation Metrics
-
-Run:
-
-```bash
-python -m app.evaluation.metrics
-```
-
-Example Output:
-
-```text
-Recall@K: 0.9
-Precision@K: 0.75
-```
-
----
-
-# 🧪 Automated Testing
+# Running Automated Tests
 
 Run all tests:
 
@@ -463,62 +435,164 @@ pytest
 ```
 
 Example Output:
-
 ```text
-================= 12 passed =================
+14 passed in 0.36s
 ```
 
 ---
 
-# 📂 Database Schema
+# Test Coverage
 
-## Reservations Table
+The project contains:
+- Unit tests
+- Integration tests
+- Workflow tests
 
-| Column | Type |
+## Modules Tested
+
+| Module | Tests |
 |---|---|
-| id | INTEGER |
-| name | TEXT |
-| vehicle_number | TEXT |
-| reservation_date | TEXT |
-| reservation_time | TEXT |
-| status | TEXT |
+| Chatbot | Yes |
+| LangGraph Workflow | Yes |
+| Admin Agent | Yes |
+| MCP Storage | Yes |
+| Reservation Logic | Yes |
+| Guardrails | Yes |
+| Evaluation Metrics | Yes |
+
+Each module contains at least 2 test cases.
 
 ---
 
-# 📌 Current Functionalities
+# Load Testing
 
-| Functionality | Status |
-|---|---|
-| RAG Chatbot | ✅ |
-| Vector Database | ✅ |
-| Reservation Workflow | ✅ |
-| Human-in-the-Loop Agent | ✅ |
-| Admin Approval System | ✅ |
-| MCP/File Processing | ✅ |
-| SQLite Integration | ✅ |
-| Guard Rails | ✅ |
-| Recall@K | ✅ |
-| Precision@K | ✅ |
-| Performance Testing | ✅ |
-| Frontend UI | ✅ |
-| Automated Tests | ✅ |
+Load testing was conducted using Locust.
+
+## Start Load Test
+
+```bash
+locust -f locustfile.py
+```
+
+Open:
+```text
+http://localhost:8089
+```
 
 ---
 
-# 🚀 Future Enhancements
+# Load Test Configuration
 
-- Real-time parking slot tracking
-- Payment gateway integration
-- Multi-user authentication
-- Email/SMS notifications
-- Cloud deployment
-- Docker Compose
+| Parameter | Value |
+|---|---|
+| Users | 10 |
+| Spawn Rate | 2 |
+| Endpoint | `/chat` |
+
+---
+
+# Load Test Results
+
+| Metric | Result |
+|---|---|
+| Total Requests | 72,437 |
+| Failures | 0 |
+| Average Response Time | 33 ms |
+| Max Response Time | 364 ms |
+| Requests Per Second | 274+ |
+
+Result:
+- Stable performance
+- Zero failures
+- Successful orchestration under load
+
+---
+
+# Sample Reservation Workflow
+
+## User Query
+```text
+I want to reserve parking
+```
+
+## Chatbot Node
+```text
+Reservation request detected
+```
+
+## Admin Node
+```text
+APPROVED
+```
+
+## Storage Node
+```text
+Reservation stored successfully
+```
+
+---
+
+# Storage Output Example
+
+File:
+```text
+app/storage/approved_reservations.txt
+```
+
+Stored Record:
+```text
+Md Wasim Akhtar | JH 10 GN 2573 | 18th May 2026 9:00 AM
+```
+
+---
+
+# Screenshots Included
+
+The project includes screenshots for:
+
+- Swagger UI
+- Chat API Execution
+- Reservation Workflow
+- LangGraph Execution Logs
+- MCP Storage File
+- Load Testing Results
+- Pytest Results
+- Project Structure
+
+
+---
+
+# Future Improvements
+
+Possible enhancements:
+- Real database integration
+- Real administrator dashboard
+- Authentication system
 - Kubernetes deployment
-- Pinecone / Milvus integration
-- LangGraph workflow orchestration
+- Terraform Infrastructure as Code
+- CI/CD using GitHub Actions
+- Cloud deployment
 
 ---
 
-# 👨‍💻 Author
+# Conclusion
 
-MD Wasim Akhtar
+This project successfully implements:
+- LangGraph orchestration
+- RAG chatbot integration
+- Human-in-the-loop reservation approval
+- MCP data processing
+- Automated testing
+- Load testing
+- Complete workflow execution
+
+The system demonstrates stable operation and seamless integration between all components.
+
+---
+
+# Author
+
+## Md Wasim Akhtar
+
+Parking RAG Chatbot with LangGraph Orchestration Project
+
